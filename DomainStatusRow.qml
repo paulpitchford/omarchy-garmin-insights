@@ -2,14 +2,15 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Grid {
   id: root
 
   property var service: null
-  property color foreground: Color.foreground
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.foreground
+  property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   readonly property color dim: Qt.darker(foreground, 1.5)
@@ -82,7 +83,7 @@ Grid {
 
     implicitHeight: stampColumn.implicitHeight + Style.space(12)
     color: Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.035)
-    borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+    borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
     radius: Style.cornerRadius
 
     Column {

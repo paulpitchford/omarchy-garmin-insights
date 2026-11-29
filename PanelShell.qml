@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 Panel {
@@ -18,8 +19,8 @@ Panel {
   property int navCursorIndex: 0
   property var scrollPositions: ({})
 
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.5)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property string unitsSetting: String(setting("units", "auto"))
@@ -549,7 +550,7 @@ Panel {
         cancelText: "Cancel"
         confirmText: root.confirmationButtonText()
         foreground: root.foreground
-        background: Color.popups.background
+        background: Commons.Color.popups.background
         selectedText: session.confirmationKind === "collection" ? root.foreground : root.urgent
         fontFamily: root.fontFamily
         onCanceled: root.cancelConfirmation()

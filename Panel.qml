@@ -3,6 +3,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls as Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -38,9 +39,9 @@ Panel {
   }
   readonly property var listActivities: currentPage ? currentPage.activities : []
   readonly property var detailActivity: service ? service.activityDetail : null
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
   readonly property color dim: Qt.darker(foreground, 1.5)
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property string unitsSetting: String(setting("units", "auto"))
   readonly property bool imperial: unitsSetting === "imperial"
@@ -1038,8 +1039,8 @@ Panel {
     property string value: "—"
 
     implicitHeight: metricColumn.implicitHeight + Style.space(16)
-    color: Style.normalFillFor(root.foreground, Color.accent)
-    borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+    color: Style.normalFillFor(root.foreground, Commons.Color.accent)
+    borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
     radius: Style.cornerRadius
 
     Column {
