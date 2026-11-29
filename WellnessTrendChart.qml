@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -14,7 +15,7 @@ Column {
   property string sleepMetric: "score"
   property int selectedIndex: 6
   property bool cursorActive: false
-  property color foreground: Color.foreground
+  property color foreground: Commons.Color.foreground
   property color dim: Qt.darker(foreground, 1.5)
   property string fontFamily: Style.font.family
 
@@ -663,7 +664,7 @@ Column {
     implicitHeight: selectedText.implicitHeight + Style.space(14)
     color: root.alpha(root.foreground, 0.025)
     borderSpec: Border.controlSpec(root.cursorActive ? "hover-cursor" : "normal",
-      root.foreground, Color.accent)
+      root.foreground, Commons.Color.accent)
     radius: Style.cornerRadius
 
     Text {

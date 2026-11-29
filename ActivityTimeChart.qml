@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -11,8 +12,8 @@ Column {
   property var period: null
   property string metricKey: "durationSeconds"
   property bool imperial: false
-  property color foreground: Color.foreground
-  property color dim: Color.muted
+  property color foreground: Commons.Color.foreground
+  property color dim: Commons.Color.muted
   property string fontFamily: Style.font.family
 
   readonly property var points: period && Array.isArray(period.points) ? period.points : []

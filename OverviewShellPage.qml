@@ -2,6 +2,7 @@ pragma ComponentBehavior: Bound
 
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -13,8 +14,8 @@ Column {
   property bool imperial: false
   property bool panelCursorActive: false
   property bool hasCursor: false
-  property color foreground: Color.foreground
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.foreground
+  property color urgent: Commons.Color.urgent
   property color dim: Qt.darker(foreground, 1.5)
   property string fontFamily: Style.font.family
 
@@ -227,7 +228,7 @@ Column {
     width: parent.width
     implicitHeight: overviewUnavailableColumn.implicitHeight + Style.space(14)
     color: Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.025)
-    borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+    borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
     radius: Style.cornerRadius
 
     Column {
@@ -385,7 +386,7 @@ Column {
 
     implicitHeight: signalColumn.implicitHeight + Style.space(16)
     color: Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.035)
-    borderSpec: Border.controlSpec("normal", root.foreground, Color.accent)
+    borderSpec: Border.controlSpec("normal", root.foreground, Commons.Color.accent)
     radius: Style.cornerRadius
 
     Column {
